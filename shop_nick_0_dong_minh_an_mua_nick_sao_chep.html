@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b12">
+<title>SHOP NICK 0 ĐỒNG | MINH AN MOD</title>
+<style>
+:root{--bg:#090b12;--panel:#111622;--panel2:#171f2e;--line:#273247;--text:#f4f7ff;--muted:#9aa8bd;--red:#ff405d;--cyan:#43d9e8;--green:#48d597;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#25152b 0,transparent 32%),radial-gradient(circle at 0% 30%,#10283a 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1120px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:10;background:#090b12eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--red),#8b46ff);display:grid;place-items:center;font-weight:1000;box-shadow:0 6px 25px #ff405d55}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.nav-actions{display:flex;gap:8px}.btn{padding:10px 14px;border-radius:11px;font-weight:800;background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.primary{background:linear-gradient(135deg,var(--red),#ff7657);color:white;border:0}.btn.green{background:linear-gradient(135deg,#18a875,#43d597);color:#071b13}.btn:active{transform:scale(.98)}
+.hero{padding:44px 0 25px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center}.eyebrow{color:var(--cyan);font-weight:900;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.03;margin:12px 0}.hero h1 span{color:var(--red)}.hero p{color:var(--muted);max-width:570px}.hero-card{border:1px solid #39435a;border-radius:22px;padding:23px;background:linear-gradient(145deg,#20283a,#111622);box-shadow:0 20px 70px #0008}.hero-card strong{font-size:36px;color:var(--green);display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0 25px}.stat{padding:13px;border:1px solid var(--line);border-radius:14px;background:#ffffff08}.stat b{display:block;font-size:21px}.stat small{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.field{background:var(--panel);border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px 12px;min-width:0}.search{flex:1;min-width:160px}.filters select{min-width:145px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(160deg,#151d2b,#0f1420);transition:.2s}.card:hover{transform:translateY(-3px);border-color:#52617d}.cover{height:126px;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle at 50% 40%,#5b294a,#1a263d 62%,#111622);font-size:47px}.cover .game-tag{position:absolute;left:11px;top:11px;background:#080b12b8;border:1px solid #ffffff25;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800}.cover .free-tag{position:absolute;right:11px;top:11px;color:#06170f;background:var(--green);border-radius:30px;padding:4px 9px;font-size:11px;font-weight:1000}.card-body{padding:14px}.card h3{margin:0 0 6px;font-size:17px}.desc{color:var(--muted);font-size:13px;min-height:39px}.meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chip{font-size:11px;padding:4px 8px;border-radius:30px;background:#ffffff0b;border:1px solid var(--line);color:#c4d0e2}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}.card-foot small{color:var(--green);font-weight:800}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+footer{margin-top:45px;padding:25px 0 35px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal-back{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:center;justify-content:center;padding:16px}.modal-back.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#111825;border:1px solid #39445a;border-radius:20px;padding:20px;box-shadow:0 25px 90px #000b}.modal h2{margin:0 0 6px}.modal p{color:var(--muted);font-size:13px}.modal .field{width:100%;margin:6px 0 10px}.modal-actions{display:flex;gap:9px;margin-top:14px}.modal-actions>*{flex:1}.secret{background:#090e18;border:1px dashed #41516c;border-radius:12px;padding:13px;word-break:break-all;margin:12px 0}.secret b{display:block;color:var(--cyan);font-size:12px;margin-bottom:5px}
+.admin{display:none;margin:25px 0;padding:18px;border:1px solid #48536b;border-radius:18px;background:#121a28}.admin.show{display:block}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin input,.admin select,.admin textarea{width:100%}.admin textarea{min-height:75px}.admin-list{margin-top:14px}.admin-item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.notice{padding:11px 13px;border-radius:12px;background:#172b27;border:1px solid #245846;color:#aaf2d2;font-size:12px;margin:12px 0}.hidden{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:32px}.hero-card{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cover{height:110px}.nav{min-height:62px}.brand{font-size:13px}.btn{padding:9px 11px;font-size:13px}}
+@media(max-width:420px){.grid{gap:9px}.card-body{padding:11px}.card h3{font-size:15px}.desc{font-size:12px}.cover{height:94px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:18px}.admin-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><div class="logo">MA</div><div>MINH AN MOD<small>SHOP NICK 0 ĐỒNG</small></div></div>
+ <div class="nav-actions"><button class="btn" id="adminOpen">Quản trị</button><button class="btn primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Vào shop</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+ <div><div class="eyebrow">FREE ACCOUNT • ALL GAMES</div><h1>SHOP NICK <span>0 ĐỒNG</span></h1><p>Theo dõi số lượng nick còn trong kho của MINH AN MOD.</p>
+ <div class="stats"><div class="stat"><b id="totalCount">0</b><small>Tổng nick</small></div><div class="stat"><b id="availableCount">0</b><small>Còn hàng</small></div><div class="stat"><b id="claimedCount">0</b><small>Đã bán</small></div></div>
+ <button class="btn primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">KHÁM PHÁ KHO NICK ↓</button></div>
+ <div class="hero-card"><div class="eyebrow">GIFT FOR GAMERS</div><strong>0 ĐỒNG</strong><h2>Trạng thái kho</h2><p>Không thanh toán. Không yêu cầu mật khẩu cá nhân. Chỉ nhận tài khoản do quản trị viên đăng lên.</p><div class="chip">MINH AN MOD • 2026</div></div>
+</section>
+<section id="shop">
+ <div class="section-head"><div><div class="eyebrow">ACCOUNT STORE</div><h2>Kho nick miễn phí</h2><p>Chỉ hiển thị trạng thái kho, không công khai thông tin tài khoản.</p></div></div>
+ <div class="filters"><input class="field search" id="search" placeholder="Lọc theo trò chơi..." aria-label="Tìm kiếm"><select class="field" id="gameFilter"><option value="">Tất cả game</option></select><select class="field" id="statusFilter"><option value="available">Còn hàng</option><option value="">Tất cả trạng thái</option><option value="claimed">Đã nhận</option></select></div>
+ <div class="grid" id="cards"></div>
+</section>
+<section class="admin" id="adminPanel">
+ <div class="section-head"><div><div class="eyebrow">ADMIN CONTROL</div><h2>Quản lý kho nick</h2><p>Thêm nick, cập nhật và xóa tài khoản.</p></div><button class="btn" id="adminClose">Đóng</button></div>
+ <div class="notice">Bản hiện tại lưu dữ liệu trên trình duyệt của thiết bị này. Muốn mọi khách truy cập cùng thấy kho nick và nhận nick đồng bộ, cần kết nối cơ sở dữ liệu/backend.</div>
+ <h3 id="formTitle">Thêm nick mới</h3>
+ <div class="admin-grid">
+  <input class="field" id="nickName" placeholder="Tên hiển thị (VD: Nick FF VIP)">
+  <select class="field" id="nickGame"><option>Free Fire</option><option>Liên Quân Mobile</option><option>Roblox</option><option> PUBG Mobile</option><option>Game khác</option></select>
+  <input class="field" id="nickLevel" placeholder="Thông tin (VD: Level 55)">
+  <input class="field" id="nickIcon" placeholder="Emoji đại diện (VD: 🔥)" value="🎮">
+  <textarea class="field" id="nickDesc" placeholder="Mô tả nick, skin, vật phẩm..."></textarea>
+  <input class="field" id="nickUser" placeholder="Tài khoản đăng nhập">
+  <input class="field" id="nickPass" placeholder="Mật khẩu nick">
+ </div>
+ <div class="modal-actions"><button class="btn primary" id="saveNick">Thêm vào shop</button><button class="btn" id="cancelEdit">Hủy sửa</button></div>
+ <div class="admin-list" id="adminList"></div>
+</section>
+</main>
+<footer><div class="wrap footer-row"><div><b style="color:white">MINH AN MOD</b><br>SHOP NICK 0 ĐỒNG • ALL GAMES</div><div>Chỉ sử dụng tài khoản được đăng hợp pháp.<br>© 2026 Minh An Mod</div></div></footer>
+
+<div class="modal-back" id="modal"><div class="modal" role="dialog" aria-modal="true">
+ <h2 id="modalTitle">Trạng thái kho</h2><p id="modalText">Chỉ hiển thị trạng thái còn kho; không công khai thông tin tài khoản.</p>
+ <div id="modalContent"></div>
+ <div class="modal-actions"><button class="btn" id="modalClose">Đóng</button><button class="btn primary" id="modalAction">Nhận nick 0đ</button></div>
+</div></div>
+<script>
+const KEY='minhanmod_free_shop_v1';
+const sample=[
+ {id:'demo1',name:'Nick Free Fire tân thủ',game:'Free Fire',level:'Level 25',icon:'🔥',desc:'Tài khoản mẫu để xem giao diện. Thêm nick thật trong mục Quản trị.',user:'',pass:'',claimed:false},
+ {id:'demo2',name:'Nick Liên Quân trải nghiệm',game:'Liên Quân Mobile',level:'Nhiều tướng',icon:'⚔️',desc:'Tài khoản mẫu. Chưa có thông tin đăng nhập.',user:'',pass:'',claimed:false},
+ {id:'demo3',name:'Nick Roblox trải nghiệm',game:'Roblox',level:'Nick mẫu',icon:'🧱',desc:'Tài khoản minh họa, không phải nick thật.',user:'',pass:'',claimed:false}
+];
+let items=load(),editing=null,selected=null;
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:sample.map(x=>({...x}))}catch(e){return sample.map(x=>({...x}))}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(items));render()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const games=[...new Set(items.map(x=>x.game))],gf=document.getElementById('gameFilter'),old=gf.value;
+ gf.innerHTML='<option value="">Tất cả game</option>'+games.map(g=>`<option>${esc(g)}</option>`).join('');gf.value=games.includes(old)?old:'';
+ document.getElementById('totalCount').textContent=items.length;
+ document.getElementById('availableCount').textContent=items.filter(x=>!x.claimed).length;
+ document.getElementById('claimedCount').textContent=items.filter(x=>x.claimed).length;
+ const q=document.getElementById('search').value.toLowerCase(),game=gf.value,status=document.getElementById('statusFilter').value;
+ const found=items.filter(x=>(!q||(x.name+' '+x.game+' '+x.desc).toLowerCase().includes(q))&&(!game||x.game===game)&&(!status||(status==='available'?!x.claimed:x.claimed)));
+ document.getElementById('cards').innerHTML=found.length?found.map(x=>`<article class="card"><div class="cover"><span class="game-tag">${esc(x.game)}</span><span class="free-tag">${x.claimed?'ĐÃ BÁN':'CÒN KHO'}</span>🎮</div><div class="card-body"><h3>${esc(x.claimed?'ĐÃ BÁN':'CÒN KHO')}</h3><div class="desc">Thông tin tài khoản chỉ hiện sau khi nhận nick.</div><div class="card-foot"><small>${x.claimed?'Đã bán':'● Còn kho'}</small><button class="btn primary" ${x.claimed?'disabled':''} onclick="openClaim('${esc(x.id)}')">${x.claimed?'Đã bán':'MUA NICK'}</button></div></div></article>`).join(''):'<div class="empty">Không tìm thấy nick phù hợp.</div>';
+ renderAdmin();
+}
+function openClaim(id){const x=items.find(i=>i.id===id);if(!x||x.claimed)return;if(!x.user||!x.pass){alert('Nick này chưa có đủ tài khoản và mật khẩu. Admin hãy cập nhật trong mục Quản trị.');return}selected=x;document.getElementById('modalTitle').textContent='Xác nhận mua nick';document.getElementById('modalText').textContent='Nhấn xác nhận để nhận nick. Sau khi xác nhận, nick sẽ chuyển sang ĐÃ BÁN.';document.getElementById('modalContent').innerHTML=`<div class="notice">${esc(x.game)} · CÒN KHO · 0 ĐỒNG</div>`;const b=document.getElementById('modalAction');b.textContent='XÁC NHẬN MUA NICK';b.onclick=completePurchase;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show');selected=null}
+function copyValue(value){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>alert('Đã sao chép!')).catch(()=>prompt('Sao chép nội dung:',value))}else prompt('Sao chép nội dung:',value)}
+function completePurchase(){if(!selected)return;const x=items.find(i=>i.id===selected.id);if(!x||x.claimed){closeModal();return}x.claimed=true;persist();document.getElementById('modalTitle').textContent='MUA NICK THÀNH CÔNG';document.getElementById('modalText').textContent='Hãy sao chép và lưu thông tin đăng nhập. Nick đã được chuyển sang ĐÃ BÁN.';document.getElementById('modalContent').innerHTML=`<div class="secret"><b>TÀI KHOẢN</b><div>${esc(x.user)}</div><button class="btn" onclick="copyValue(${JSON.stringify(x.user).replace(/</g,'\\u003c')})">SAO CHÉP TÀI KHOẢN</button><b style="margin-top:12px">MẬT KHẨU</b><div>${esc(x.pass)}</div><button class="btn" onclick="copyValue(${JSON.stringify(x.pass).replace(/</g,'\\u003c')})">SAO CHÉP MẬT KHẨU</button></div>`;const b=document.getElementById('modalAction');b.textContent='ĐÓNG';b.onclick=closeModal;selected=null}
+document.getElementById('modalClose').onclick=closeModal;
+document.getElementById('search').addEventListener('input',render);document.getElementById('gameFilter').addEventListener('change',render);document.getElementById('statusFilter').addEventListener('change',render);
+function adminLogin(){const p=prompt('Nhập mã quản trị:');if(p===null)return;if(p!=='minhanmod2026'){alert('Mã quản trị không đúng.');return}document.getElementById('adminPanel').classList.add('show');document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'})}
+document.getElementById('adminOpen').onclick=adminLogin;document.getElementById('adminClose').onclick=()=>document.getElementById('adminPanel').classList.remove('show');
+function clearForm(){editing=null;['nickName','nickLevel','nickDesc','nickUser','nickPass'].forEach(id=>document.getElementById(id).value='');document.getElementById('nickIcon').value='🎮';document.getElementById('nickGame').selectedIndex=0;document.getElementById('formTitle').textContent='Thêm nick mới';document.getElementById('saveNick').textContent='Thêm vào shop'}
+document.getElementById('cancelEdit').onclick=clearForm;
+document.getElementById('saveNick').onclick=()=>{const name=document.getElementById('nickName').value.trim();if(!name){alert('Vui lòng nhập tên nick.');return}const data={name,game:document.getElementById('nickGame').value,level:document.getElementById('nickLevel').value.trim(),icon:document.getElementById('nickIcon').value.trim()||'🎮',desc:document.getElementById('nickDesc').value.trim(),user:document.getElementById('nickUser').value.trim(),pass:document.getElementById('nickPass').value.trim()};if(editing){Object.assign(items.find(x=>x.id===editing),data)}else items.unshift({id:'n'+Date.now(),...data,claimed:false});persist();clearForm();alert('Đã lưu nick vào shop trên thiết bị này.')};
+function renderAdmin(){const el=document.getElementById('adminList');if(!el)return;el.innerHTML='<h3>Danh sách nick ('+items.length+')</h3>'+items.map(x=>`<div class="admin-item"><div><b>${esc(x.name)}</b><br><small style="color:var(--muted)">${esc(x.game)} • ${x.claimed?'Đã nhận':'Còn hàng'}</small></div><div style="display:flex;gap:6px"><button class="btn" onclick="editNick('${esc(x.id)}')">Sửa</button><button class="btn" onclick="deleteNick('${esc(x.id)}')">Xóa</button></div></div>`).join('')}
+function editNick(id){const x=items.find(i=>i.id===id);if(!x)return;editing=id;document.getElementById('nickName').value=x.name;document.getElementById('nickGame').value=x.game;document.getElementById('nickLevel').value=x.level||'';document.getElementById('nickIcon').value=x.icon||'🎮';document.getElementById('nickDesc').value=x.desc||'';document.getElementById('nickUser').value=x.user||'';document.getElementById('nickPass').value=x.pass||'';document.getElementById('formTitle').textContent='Chỉnh sửa nick';document.getElementById('saveNick').textContent='Lưu thay đổi';document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'})}
+function deleteNick(id){if(!confirm('Bạn chắc chắn muốn xóa nick này?'))return;items=items.filter(x=>x.id!==id);persist()}
+render();
+</script>
+</body></html>
