@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>MINH AN MOD • HEX AIM</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--line:#263650;--txt:#eef4ff;--muted:#91a2bd;--blue:#4c8dff;--green:#27d69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172746 0,#080d18 58%);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--txt);padding:22px 14px 40px}
+main{max-width:620px;margin:auto}.brand{font-size:12px;letter-spacing:3px;color:#8db6ff;font-weight:800}.head{font-size:27px;font-weight:900;margin:8px 0 4px}.sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+.card{background:linear-gradient(145deg,#141f33,#0e1727);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 12px 35px #0005}
+.step{font-size:12px;color:#7faaff;font-weight:800;letter-spacing:1.3px;margin-bottom:12px}
+label{display:block;font-size:13px;color:#b7c6dc;margin:12px 0 7px}
+input,select,textarea{width:100%;background:#080f1d;border:1px solid #30415d;color:white;border-radius:11px;padding:13px;font:14px inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+input[type=file]{padding:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:12px;padding:14px 16px;font-weight:800;font-size:14px;cursor:pointer}
+.primary{width:100%;background:linear-gradient(90deg,#3478f6,#5a9dff);color:white;margin-top:13px}
+.secondary{background:#1b2a43;color:#dce9ff;border:1px solid #344a6b}
+.status{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5;overflow-wrap:anywhere}
+.actions{display:flex;gap:9px}.actions button{flex:1}
+small{color:var(--muted)}.pill{display:inline-block;background:#142c2b;color:#69e6b6;border:1px solid #23634e;border-radius:30px;padding:5px 9px;font-size:11px}
+#preview{min-height:76px;max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#080f1d;border:1px solid #263650;border-radius:10px;padding:12px;font:12px ui-monospace,monospace;color:#b9c9e4}
+.note{font-size:12px;line-height:1.5;color:#a6b5cc}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.head{font-size:24px}}
+</style></head>
+<body><main>
+<div class="brand">MINH AN MOD</div><div class="head">TOOL MAKE FILE CACHE</div>
+<div class="sub">NẠP FILE CACHE • CHỌN AIM • LƯU FILE MỚI</div>
+<div class="card">
+ <div class="step">01 / NẠP FILE GỐC</div>
+ <label>Chọn file cần chỉnh sửa</label><input id="file" type="file">
+ <div class="status" id="fileInfo">Chưa nạp file.</div>
+</div>
+<div class="card">
+ <div class="step">02 / CHỌN AIM</div>
+ <label>Loại Aim</label>
+ <select id="aim">
+  <option value="Aim Neck">Aim Neck</option><option value="Aim Drag">Aim Drag</option>
+  <option value="Aim Chest">Aim Chest</option><option value="Aim Body">Aim Body</option>
+  <option value="Aim tùy chỉnh">Aim tùy chỉnh</option>
+  <option value="antenna_strong">Antena tay mạnh (x4.0 / x2.0 / x1.3)</option>
+  <option value="antenna_light">Antena tay nhẹ (x2.5 / x1.4 / x1.15)</option>
+ </select>
+ <div class="status">Chọn Aim hoặc Antena tay ngay tại danh sách này.</div>
+</div>
+<div class="card">
+ <div class="step" style="display:none">03 / THAY HEX</div>
+ <div class="hex-hidden" style="display:none"><label>HEX cần tìm (giá trị cũ)</label><input id="oldHex" autocomplete="off" spellcheck="false" placeholder="Ví dụ: 00A1B2FF">
+ <label>HEX thay thế (giá trị mới)</label><input id="newHex" autocomplete="off" spellcheck="false" placeholder="Ví dụ: FF00FFFF">
+ <div class="grid">
+  <div><label>Kiểu khớp</label><select id="mode"><option value="all">Thay tất cả vị trí khớp</option><option value="first">Chỉ thay vị trí đầu tiên</option></select></div>
+  <div><label>Phân biệt hoa/thường</label><select id="case"><option value="no">Không</option><option value="yes">Có</option></select></div>
+ </div></div>
+ <button class="primary" id="replace">XỬ LÝ FILE</button>
+ <div class="status" id="replaceInfo">Chưa thực hiện thay thế.</div>
+</div>
+<div class="card">
+ <div class="step">04 / KIỂM TRA & LƯU FILE MỚI</div>
+ <div id="preview">Bản xem trước sẽ hiển thị tại đây sau khi nạp file.</div>
+ <div class="actions"><button class="secondary" id="reset">Hoàn tác</button><button class="primary" id="save" style="margin:0">LƯU FILE MỚI ↓</button></div>
+ <div class="status" id="saveInfo"></div>
+</div>
+
+</main>
+<script>
+const ANTENNA = {
+ strong: [["aeb91c3d2ccd1e3e000000007bf96cbd583409bbb060beba", "2abe4b3d47714e3e000000007bf96cbd583409bbb060beba"], ["8ecbe73c9ccf8c3d000000004384ddbc857ab7bb84490dbb", "eacae73d6ccf8c3e000000004384ddbc857ab7bb84490dbb"], ["cd15ea3c3a73043e00000000cc7b9abd30fac43b00debc3a", "1e166a3d4773843e00000000cc7b9abd30fac43b00debc3a"], ["2fd8c83c654b0a3e00000000710287bd90fdd7ba40189839", "e0d7483d554b8a3e00000000710287bd90fdd7ba40189839"], ["90a1323d482c393e000000007dda9abde83d1e3b6296043c", "4838683d92b9703e000000007dda9abde83d1e3b6296043c"], ["8bd3c83c54630a3e00000000541b87bd90c6d7ba805499b9", "aed3483d73638a3e00000000541b87bd90c6d7ba805499b9"], ["9aaf233dcacc1e3e00000000ccf86cbd40d2ceb95864be3a", "27ca543d99704e3e00000000ccf86cbd40d2ceb95864be3a"], ["3ac4303dee9d113e00000000b259c0bd24cf883b54fbe8bb", "0dcc653d4e4d3d3e00000000b259c0bd24cf883b54fbe8bb"], ["a3e3bb3cfe757c3d000000001f93dbbc90bf843a20a6bbba", "47e4bb3d08767c3e000000001f93dbbc90bf843a20a6bbba"], ["26d7033d4446053e00000000e2a899bdb084bf3af0a6d2ba", "90d7833d4e46853e00000000e2a899bdb084bf3af0a6d2ba"], ["9ae3bb3cf60b7c3d0000000076fcdbbc7c5e8b3a508bbb3a", "47e4bb3d200c7c3e0000000076fcdbbc7c5e8b3a508bbb3a"], ["7ecbe73ca0cf8c3d000000003784ddbc137bb7bb703b0d3b", "eacae73d6ccf8c3e000000003784ddbc137bb7bb703b0d3b"]],
+ light: [["aeb91c3d2ccd1e3e000000007bf96cbd583409bbb060beba", "ea3b343d499f363e000000007bf96cbd583409bbb060beba"], ["8ecbe73c9ccf8c3d000000004384ddbc857ab7bb84490dbb", "d3de903d4703303e000000004384ddbc857ab7bb84490dbb"], ["cd15ea3c3a73043e00000000cc7b9abd30fac43b00debc3a", "48dc233d306e393e00000000cc7b9abd30fac43b00debc3a"], ["2fd8c83c654b0a3e00000000710287bd90fdd7ba40189839", "1d970c3dab9c413e00000000710287bd90fdd7ba40189839"], ["90a1323d482c393e000000007dda9abde83d1e3b6296043c", "dd6c4d3deef2543e000000007dda9abde83d1e3b6296043c"], ["8bd3c83c54630a3e00000000541b87bd90c6d7ba805499b9", "2d940c3d6ebe413e00000000541b87bd90c6d7ba805499b9"], ["9aaf233dcacc1e3e00000000ccf86cbd40d2ceb95864be3a", "ac3c3c3daf9e363e00000000ccf86cbd40d2ceb95864be3a"], ["3ac4303dee9d113e00000000b259c0bd24cf883b54fbe8bb", "33484b3d9d75273e00000000b259c0bd24cf883b54fbe8bb"], ["a3e3bb3cfe757c3d000000001f93dbbc90bf843a20a6bbba", "59dd6a3dc5c91d3e000000001f93dbbc90bf843a20a6bbba"], ["26d7033d4446053e00000000e2a899bdb084bf3af0a6d2ba", "3194383da0953a3e00000000e2a899bdb084bf3af0a6d2ba"], ["9ae3bb3cf60b7c3d0000000076fcdbbc7c5e8b3a508bbb3a", "59dd6a3d94871d3e0000000076fcdbbc7c5e8b3a508bbb3a"], ["7ecbe73ca0cf8c3d000000003784ddbc137bb7bb703b0d3b", "d3de903d4703303e000000003784ddbc137bb7bb703b0d3b"]]
+};
+let originalBytes=null,workingBytes=null,filename='file';
+const $=id=>document.getElementById(id);
+const hexToBytes=h=>{h=h.trim().replace(/^0x/i,'').replace(/\s+/g,'');if(!h||h.length%2||!/^[0-9a-f]+$/i.test(h))return null;return Uint8Array.from(h.match(/../g),x=>parseInt(x,16));};
+const bytesToHex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+function findReplace(data,oldB,newB,first=false){
+ let out=Array.from(data),count=0;
+ for(let i=0;i<=out.length-oldB.length;){
+  let ok=true;for(let j=0;j<oldB.length;j++)if(out[i+j]!==oldB[j]){ok=false;break;}
+  if(ok){for(let j=0;j<newB.length;j++)out[i+j]=newB[j];count++;i+=oldB.length;if(first)break;}
+  else i++;
+ }
+ return {bytes:Uint8Array.from(out),count};
+}
+function preview(){
+ if(!workingBytes)return;
+ let sample=workingBytes.slice(0,1200);
+ let decoded=new TextDecoder('utf-8',{fatal:false}).decode(sample);
+ $('preview').textContent=decoded.replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/g,'·')+(workingBytes.length>sample.length?'\n… (đã rút gọn phần xem trước)':'');
+}
+$('file').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ filename=f.name;originalBytes=new Uint8Array(await f.arrayBuffer());workingBytes=originalBytes.slice();
+ $('fileInfo').textContent=`Đã nạp: ${f.name} • ${(f.size/1024).toFixed(1)} KB`;
+ preview();$('replaceInfo').textContent='File đã nạp thành công. Chọn Antena tay trong danh sách Aim rồi nhấn XỬ LÝ FILE.';$('saveInfo').textContent='';
+});
+$('aim').addEventListener('change',()=>{
+ const v=$('aim').value;
+ if(v==='antenna_strong'||v==='antenna_light'){
+  const first=(v==='antenna_strong'?ANTENNA.strong:ANTENNA.light)[0];
+  $('oldHex').value=first[0];$('newHex').value=first[1];
+ }
+});
+$('replace').onclick=()=>{
+ if(!originalBytes){$('replaceInfo').textContent='Vui lòng nạp file gốc trước.';return;}
+ const preset=$('aim').value;
+ if(preset==='antenna_strong'||preset==='antenna_light'){
+  const pairs=preset==='antenna_strong'?ANTENNA.strong:ANTENNA.light;
+  let total=0,details=[];
+  let next=workingBytes.slice();
+  for(const [oldHex,newHex] of pairs){
+   const oldB=hexToBytes(oldHex),newB=hexToBytes(newHex);
+   const r=findReplace(next,oldB,newB,false);
+   next=r.bytes;total+=r.count;
+   if(r.count)details.push(r.count);
+  }
+  if(!total){$('replaceInfo').textContent='Không tìm thấy 12 mẫu HEX Antena tay trong file. File giữ nguyên; hãy kiểm tra đúng file cache_res.*.';return;}
+  workingBytes=next;preview();
+  $('replaceInfo').textContent=`Antena tay: đã thay ${total} vị trí từ ${details.length}/12 mẫu HEX.`;
+  return;
+ }
+ const oldB=hexToBytes($('oldHex').value),newB=hexToBytes($('newHex').value);
+ if(!oldB||!newB){$('replaceInfo').textContent='HEX không hợp lệ. Nhập chuỗi HEX chẵn ký tự (0–9, A–F).';return;}
+ if(oldB.length!==newB.length){$('replaceInfo').textContent='Hai chuỗi HEX cần có cùng số byte.';return;}
+ const r=findReplace(workingBytes,oldB,newB,$('mode').value==='first');
+ if(!r.count){$('replaceInfo').textContent='Không tìm thấy HEX cũ trong file. File giữ nguyên.';return;}
+ workingBytes=r.bytes;preview();$('replaceInfo').textContent=`Đã thay ${r.count} vị trí HEX • ${$('aim').value}.`;
+};
+$('reset').onclick=()=>{if(!originalBytes)return;workingBytes=originalBytes.slice();preview();$('replaceInfo').textContent='Đã hoàn tác về nội dung file gốc.';};
+$('save').onclick=()=>{
+ if(!originalBytes){$('saveInfo').textContent='Chưa có file để lưu.';return;}
+ const ext=filename.includes('.')?filename.slice(filename.lastIndexOf('.')):'.bin';
+ const base=filename.includes('.')?filename.slice(0,filename.lastIndexOf('.')):filename;
+ const suffix=$('aim').value==='antenna_strong'?'_ANTENA_TAY_MANH':$('aim').value==='antenna_light'?'_ANTENA_TAY_NHE':'_'+$('aim').value.replace(/[^a-z0-9_-]+/gi,'_')+'_EDITED';
+ const blob=new Blob([workingBytes],{type:'application/octet-stream'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=base+suffix+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ $('saveInfo').textContent='Đã tạo file mới. Kiểm tra thư mục Tệp/Tải về trên iPhone.';
+};
+</script></body></html>
